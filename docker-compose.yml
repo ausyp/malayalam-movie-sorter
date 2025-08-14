@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  movie-sorter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: malayalam-movie-sorter
+    ports:
+      - "15000:5000"  # Host:Container
+    volumes:
+      - /mnt/downloads:/input
+      - /mnt/movies/malayalam:/output/malayalam
+      - /mnt/movies/others:/output/movies
+    environment:
+      - INPUT_DIR=/input
+      - OUTPUT_MAL=/output/malayalam
+      - OUTPUT_OTHER=/output/movies
+    restart: unless-stopped
